@@ -4,7 +4,7 @@
 #include <QMainWindow>
 #include <QList>
 #include <QPair>
-#include <windows.h>
+#include <QtGlobal>
 #include <string>
 
 QT_BEGIN_NAMESPACE
@@ -30,7 +30,7 @@ private:
     Ui::DLLInjectGUI *ui;
 
     // 进程列表缓存，存储进程名和PID
-    QList<QPair<QString, DWORD>> processList;
+    QList<QPair<QString, quint32>> processList;
 
     // 刷新进程列表，支持过滤
     void refreshProcessList(const QString &filter = QString());

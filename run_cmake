@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [ -n "${QT6_DIR:-}" ]; then
+    set -- -DQt6_DIR="$QT6_DIR" "$@"
+fi
+
+cmake -S "$SCRIPT_DIR" -B . "$@"

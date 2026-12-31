@@ -1,6 +1,6 @@
 #pragma once
-#include <windows.h>
-#include <tlhelp32.h>
+
+#include <cstdint>
 
 extern const char *lastErrMsg;
-bool injectDLL(DWORD pid, const char* dllPath);
+bool injectDLL(std::uint32_t pid, const char *libPath);

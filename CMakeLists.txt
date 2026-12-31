@@ -16,10 +16,15 @@ set(PROJECT_SOURCES
         main.cpp
         dllinjectgui.cpp
         dllinjectgui.h
-        dllinject.cpp
         dllinject.h
         dllinjectgui.ui
 )
+
+if(WIN32)
+    list(APPEND PROJECT_SOURCES dllinject.cpp)
+elseif(UNIX AND NOT APPLE)
+    list(APPEND PROJECT_SOURCES dllinject_linux.cpp)
+endif()
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(hook_win32
@@ -45,6 +50,9 @@ else()
 endif()
 
 target_link_libraries(hook_win32 PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+if(UNIX AND NOT APPLE)
+    set_target_properties(hook_win32 PROPERTIES OUTPUT_NAME hook_linux)
+endif()
 if(CMAKE_BUILD_TYPE STREQUAL "Release" AND MINGW)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -s")
 endif()

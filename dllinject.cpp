@@ -6,7 +6,8 @@
 const char *lastErrMsg = nullptr;
 
 // 主注入函数
-bool injectDLL(DWORD pid, const char *dllPath) {
+bool injectDLL(std::uint32_t pidValue, const char *dllPath) {
+    const DWORD pid = static_cast<DWORD>(pidValue);
     HANDLE hProcess, hThread;HMODULE hKernel32, hModule;
     FARPROC pLoadLibrary;LPVOID pRemoteBuf;
 

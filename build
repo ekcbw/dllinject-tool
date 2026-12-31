@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BUILD_DIR="$SCRIPT_DIR/build-linux"
+DIST_DIR="$SCRIPT_DIR/dist/hook_linux"
+
+mkdir -p "$BUILD_DIR"
+cd "$BUILD_DIR"
+"$SCRIPT_DIR/run_cmake" -DCMAKE_BUILD_TYPE=Release
+cmake --build . -j"$(nproc)"
+
+mkdir -p "$DIST_DIR"
+cp -f "$BUILD_DIR/hook_linux" "$DIST_DIR/hook_linux"
+echo "Built $DIST_DIR/hook_linux"
